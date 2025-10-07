@@ -3,79 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tap Counter</title>
-    <style>
-        body { margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: Arial; overflow: hidden; color: white; }
-        #game { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        #score { font-size: 48px; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        #canvas { border: 2px solid white; border-radius: 10px; cursor: pointer; background: rgba(255,255,255,0.1); }
-        #share { position: absolute; bottom: 20px; padding: 10px 20px; background: #0088cc; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
-    </style>
+    <title>Мой Первый Сайт на GitHub Pages</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="game">
-        <div id="score">Score: 0</div>
-        <canvas id="canvas" width="300" height="300"></canvas>
-        <button id="share" onclick="shareScore()">Поделиться</button>
-    </div>
 
-    <script src="https://telegram.org/js/games.js"></script>
-    <script>
-        if (window.TelegramGameProxy) TelegramGameProxy.init();
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        let score = 0;
-        let ball = { x: 150, y: 150, vx: 2, vy: 2, radius: 20 };
+    <header>
+        <h1>Добро пожаловать на мой сайт!</h1>
+        <p>Создан с помощью HTML, CSS и немного JavaScript.</p>
+    </header>
 
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.beginPath();
-            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `hsl(${score % 360}, 100%, 50%)`;
-            ctx.fill();
-            ctx.strokeStyle = 'white'; ctx.lineWidth = 2; ctx.stroke();
-            ball.x += ball.vx; ball.y += ball.vy;
-            if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) ball.vx = -ball.vx;
-            if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) ball.vy = -ball.vy;
-            requestAnimationFrame(animate);
-        }
-        animate();
+    <main>
+        <section>
+            <h2>Что я изучаю?</h2>
+            <ul id="languages-list">
+                </ul>
+        </section>
 
-        function updateScore(newScore) {
-            score = newScore;
-            document.getElementById('score').textContent = `Score: ${score}`;
-            ball.vx *= 1.01; ball.vy *= 1.01;
-            if (score % 10 === 0) confettiBurst();
-        }
+        <section>
+            <h2>Интерактивная часть</h2>
+            <button id="colorButton">Изменить цвет фона</button>
+        </section>
+    </main>
 
-        function confettiBurst() {
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    ctx.fillStyle = `hsl(${Math.random()*360}, 100%, 50%)`;
-                    ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 5, 5);
-                }, i * 20);
-            }
-        }
+    <footer>
+        <p>&copy; 2025 Мой Проект. Все права защищены.</p>
+    </footer>
 
-        canvas.addEventListener('click', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            if (Math.sqrt((x - ball.x)**2 + (y - ball.y)**2) < ball.radius) {
-                score++;
-                updateScore(score);
-                if (window.TelegramGameProxy) TelegramGameProxy.postEvent('tap', { score: score });
-            }
-        });
-
-        function shareScore() {
-            if (window.TelegramGameProxy) TelegramGameProxy.shareScore();
-            else alert('Счёт: ' + score);
-        }
-
-        setTimeout(() => {
-            if (window.TelegramGameProxy) TelegramGameProxy.postEvent('game_over', { score: score });
-        }, 30000);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
